@@ -157,9 +157,18 @@ const App: React.FC = () => {
           boxShadow: `0 24px 60px ${palette.shadow}`,
         }}
       >
+        {/* Top safe-area spacer for iOS status bar */}
+        <div
+          className="w-full shrink-0"
+          style={{
+            height: 'env(safe-area-inset-top, 0px)',
+            background: palette.plaster,
+          }}
+        />
+
         {/* Progress bar */}
         {(appState === AppState.LESSON || appState === AppState.MINI_GAME) && (
-          <div className="w-full h-1 shrink-0 mt-[env(safe-area-inset-top)]" style={{ background: palette.softClay }}>
+          <div className="w-full h-1 shrink-0" style={{ background: palette.softClay }}>
             <div
               className="h-full transition-all duration-500"
               style={{
@@ -174,7 +183,7 @@ const App: React.FC = () => {
           ref={mainRef}
           key={`${appState}-${batchIndex}-${currentLetterIndex}`}
           className={`flex-1 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col overflow-y-auto overflow-x-hidden ${
-            appState === AppState.WELCOME ? 'pt-5' : 'pt-[max(1.25rem,env(safe-area-inset-top))]'
+            appState === AppState.WELCOME ? 'pt-5' : 'pt-3'
           }`}
           style={{ background: palette.plaster }}
         >
