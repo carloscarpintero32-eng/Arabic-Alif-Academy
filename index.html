@@ -44,6 +44,12 @@
       .animate-scaleIn {
         animation: scaleIn 0.3s ease-out forwards;
       }
+      @media screen and (orientation: landscape) and (max-height: 550px),
+             screen and (orientation: landscape) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+        #landscape-blocker {
+          display: flex !important;
+        }
+      }
     </style>
   </head>
   <body style="background-color: #f2e8d4;" class="min-h-screen text-slate-800">

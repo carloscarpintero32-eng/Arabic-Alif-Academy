@@ -1,5 +1,6 @@
 
-import React, { useState, useCallback, useRef, useLayoutEffect } from 'react';
+import React, { useState, useCallback, useRef, useLayoutEffect, useEffect } from 'react';
+import { Smartphone, RotateCcw } from 'lucide-react';
 import { AppState } from './types';
 import { speechService } from './services/geminiService';
 import { WelcomeScreen } from './components/WelcomeScreen';
@@ -36,6 +37,15 @@ const App: React.FC = () => {
     const rafId = requestAnimationFrame(resetScroll);
     return () => cancelAnimationFrame(rafId);
   }, [appState, batchIndex, currentLetterIndex]);
+
+  // Attempt programmatic orientation lock for supported browsers/PWAs
+  useEffect(() => {
+    try {
+      if (screen?.orientation && 'lock' in screen.orientation) {
+        (screen.orientation as any).lock('portrait').catch(() => {});
+      }
+    } catch (_) {}
+  }, []);
 
   const showWelcome = useCallback(() => {
     speechService.stop();
@@ -189,6 +199,38 @@ const App: React.FC = () => {
         >
           {renderContent()}
         </main>
+      </div>
+
+      {/* Landscape prohibition screen for mobile devices */}
+      <div
+        id="landscape-blocker"
+        className="hidden fixed inset-0 z-[99999] flex-col items-center justify-center p-6 text-center select-none"
+        style={{
+          background: `radial-gradient(circle at top, ${palette.limewash} 0%, ${palette.warmSand} 45%, #EBDDC8 100%)`,
+        }}
+      >
+        <div
+          className="max-w-xs p-6 rounded-3xl border-2 shadow-2xl flex flex-col items-center space-y-4"
+          style={{
+            background: palette.plaster,
+            borderColor: palette.borderStrong,
+            boxShadow: `0 24px 60px ${palette.shadow}`,
+          }}
+        >
+          <div className="relative w-16 h-16 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 shadow-inner">
+            <Smartphone className="w-8 h-8 animate-bounce" />
+            <div className="absolute -bottom-1 -right-1 bg-amber-500 text-white rounded-full p-1 shadow-md">
+              <RotateCcw className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: '3s' }} />
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <h2 className="text-lg font-black text-slate-800 tracking-tight">Portrait Mode Required</h2>
+            <p className="text-xs font-semibold text-slate-600 leading-relaxed">
+              Alif Academy is designed exclusively for portrait orientation. Please rotate your device upright to continue.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
