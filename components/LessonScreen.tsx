@@ -228,7 +228,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
       <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 shrink-0">
         <h4 className="text-[9px] font-black text-slate-400 uppercase tracking-wider mb-0.5 leading-none">Teacher's Note</h4>
         <p className="text-[11px] text-slate-600 leading-snug line-clamp-2">
-          {currentLetter.englishComparison} {currentLetter.mouthTips}
+          {[currentLetter.englishComparison, currentLetter.mouthTips].filter(Boolean).join(' ')}
         </p>
       </div>
 

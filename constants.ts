@@ -58,7 +58,7 @@ export const ALPHABET_DATA: ArabicLetter[] = [
   },
   {
     id: 6, name: 'Haa', isolated: 'ح', initial: 'حـ', medial: 'ـحـ', final: 'ـح', transliteration: 'ḥ',
-    englishComparison: 'Like the "H" in "hot" but much deeper and breathier.',
+    englishComparison: 'Like the "H" in "hot".',
     mouthTips: 'Tighten your throat muscles slightly and exhale forcefully.',
     examples: {
       isolated: { prefix: 'تُـفَّـا', letter: 'ح', suffix: '', translation: 'Apples' },
@@ -69,7 +69,7 @@ export const ALPHABET_DATA: ArabicLetter[] = [
   },
   {
     id: 7, name: 'Khaa', isolated: 'خ', initial: 'خـ', medial: 'ـخـ', final: 'ـخ', transliteration: 'kh',
-    englishComparison: 'Similar to the "ch" in the German word "Bach".',
+    englishComparison: '',
     mouthTips: 'Produce a raspy sound by vibrating the back of your tongue against the roof of your mouth.',
     examples: {
       isolated: { prefix: 'صَـارُو', letter: 'خ', suffix: '', translation: 'Rocket' },
@@ -92,7 +92,7 @@ export const ALPHABET_DATA: ArabicLetter[] = [
   {
     id: 9, name: 'Thal', isolated: 'ذ', initial: 'ذ', medial: 'ـذ', final: 'ـذ', transliteration: 'dh',
     englishComparison: 'Like the "th" in "this".',
-    mouthTips: 'Place your tongue tip between your front teeth, but add your voice to the sound.',
+    mouthTips: 'Place the tip of the tongue behind your front teeth, but add your voice.',
     examples: {
       isolated: { prefix: 'أُسْـتَـا', letter: 'ذ', suffix: '', translation: 'Teacher' },
       initial: { prefix: '', letter: 'ذِ', suffix: 'ئْب', translation: 'Wolf' },
@@ -102,8 +102,8 @@ export const ALPHABET_DATA: ArabicLetter[] = [
   },
   {
     id: 10, name: 'Ra', isolated: 'ر', initial: 'ر', medial: 'ـر', final: 'ـر', transliteration: 'r',
-    englishComparison: 'Similar to the "r" in Spanish words like "pero".',
-    mouthTips: 'Let the tip of your tongue tap the roof of your mouth quickly.',
+    englishComparison: 'Like the "r" in the Spanish word "pero".',
+    mouthTips: 'The tip of the tongue taps the roof of the mouth.',
     examples: {
       isolated: { prefix: 'زُهُـو', letter: 'ر', suffix: '', translation: 'Flowers' },
       initial: { prefix: '', letter: 'رُ', suffix: 'مَّان', translation: 'Pomegranate' },
