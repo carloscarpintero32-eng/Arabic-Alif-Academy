@@ -1,5 +1,7 @@
 
 import React, { useState, useCallback, useRef, useLayoutEffect, useEffect } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import { Smartphone, RotateCcw } from 'lucide-react';
 import { AppState } from './types';
 import { speechService } from './services/geminiService';
@@ -17,7 +19,7 @@ import { palette } from './utils/moroccanTheme';
 
 const App: React.FC = () => {
   const [appState, setAppState] = useState<AppState>(AppState.WELCOME);
-  const [batchIndex, setBatchIndex] = useState(0); 
+  const [batchIndex, setBatchIndex] = useState(0);
   const [testMode, setTestMode] = useState<'current' | 'all'>('current');
   const [currentLetterIndex, setCurrentLetterIndex] = useState(0);
   const [gameQuestionsCount, setGameQuestionsCount] = useState(10);
@@ -38,13 +40,17 @@ const App: React.FC = () => {
     return () => cancelAnimationFrame(rafId);
   }, [appState, batchIndex, currentLetterIndex]);
 
-  // Attempt programmatic orientation lock for supported browsers/PWAs
+  // Attempt programmatic orientation lock & configure native iOS Status Bar
   useEffect(() => {
     try {
       if (screen?.orientation && 'lock' in screen.orientation) {
-        (screen.orientation as any).lock('portrait').catch(() => {});
+        (screen.orientation as any).lock('portrait').catch(() => { });
       }
-    } catch (_) {}
+    } catch (_) { }
+
+    if (Capacitor.isNativePlatform()) {
+      StatusBar.setStyle({ style: Style.Light }).catch(() => { });
+    }
   }, []);
 
   const showWelcome = useCallback(() => {
@@ -102,20 +108,20 @@ const App: React.FC = () => {
         return <WelcomeScreen onStart={startAlphabetJourney} />;
       case AppState.MODULES:
         return (
-          <LetterSelectionScreen 
-            onSelectGroup={handleGroupSelect} 
-            onSelectHarakat={handleHarakatSelect} 
+          <LetterSelectionScreen
+            onSelectGroup={handleGroupSelect}
+            onSelectHarakat={handleHarakatSelect}
             onTestKnowledge={handleTestKnowledge}
-            onBack={showWelcome} 
+            onBack={showWelcome}
           />
         );
       case AppState.LETTER_SELECTION:
         return (
-          <LetterSelectionScreen 
-            onSelectGroup={handleGroupSelect} 
+          <LetterSelectionScreen
+            onSelectGroup={handleGroupSelect}
             onSelectHarakat={handleHarakatSelect}
             onTestKnowledge={handleTestKnowledge}
-            onBack={showWelcome} 
+            onBack={showWelcome}
           />
         );
       case AppState.THEORY:
@@ -124,10 +130,10 @@ const App: React.FC = () => {
         return <InstructionsScreen onContinue={proceedToGroupSelection} onBack={startAlphabetJourney} />;
       case AppState.LESSON:
         return (
-          <LessonScreen 
-            batchIndex={batchIndex} 
+          <LessonScreen
+            batchIndex={batchIndex}
             onBackToModules={proceedToGroupSelection}
-            onComplete={batchIndex >= 1 ? () => setAppState(AppState.GAME_PROMPT) : handleLessonComplete} 
+            onComplete={batchIndex >= 1 ? () => setAppState(AppState.GAME_PROMPT) : handleLessonComplete}
             currentLetterIndex={currentLetterIndex}
             setCurrentLetterIndex={setCurrentLetterIndex}
           />
@@ -136,11 +142,11 @@ const App: React.FC = () => {
         return <GamePrompt batchIndex={batchIndex} onSelect={handleBatchTwoStart} onBackToModules={proceedToGroupSelection} />;
       case AppState.MINI_GAME:
         return (
-          <MiniGame 
-            batchIndex={batchIndex} 
-            testMode={testMode} 
+          <MiniGame
+            batchIndex={batchIndex}
+            testMode={testMode}
             totalQuestions={gameQuestionsCount}
-            onExit={proceedToGroupSelection} 
+            onExit={proceedToGroupSelection}
             onBackToModules={proceedToGroupSelection}
           />
         );
@@ -192,9 +198,8 @@ const App: React.FC = () => {
         <main
           ref={mainRef}
           key={`${appState}-${batchIndex}-${currentLetterIndex}`}
-          className={`flex-1 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col overflow-y-auto overflow-x-hidden ${
-            appState === AppState.WELCOME ? 'pt-5' : 'pt-3'
-          }`}
+          className={`flex-1 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col overflow-y-auto overflow-x-hidden ${appState === AppState.WELCOME ? 'pt-5' : 'pt-3'
+            }`}
           style={{ background: palette.plaster }}
         >
           {renderContent()}

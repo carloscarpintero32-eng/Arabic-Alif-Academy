@@ -9,6 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/ios": "^9.1.0",
+    "@capacitor/status-bar": "^9.0.2",
     "@fontsource/amiri": "^5.3.1",
     "@fontsource/noto-naskh-arabic": "^5.3.1",
     "@google/genai": "^1.37.0",
@@ -17,6 +20,7 @@
     "react-dom": "^19.2.3"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
     "@types/node": "^22.14.0",
     "@types/react": "^19.0.6",
     "@types/react-dom": "^19.0.2",
