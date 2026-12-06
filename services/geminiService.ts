@@ -1,5 +1,5 @@
 
-import { GoogleGenAI, Modality } from "@google/genai";
+// Dynamically imported only when an API key is configured so offline standalone builds remain lean.
 
 const decodeBase64 = (base64: string): Uint8Array => {
   const binaryString = atob(base64);
@@ -86,8 +86,9 @@ export class SpeechService {
     }
 
     const fetchPromise = (async () => {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       try {
+        const { GoogleGenAI, Modality } = await import("@google/genai");
+        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
         const response = await ai.models.generateContent({
           model: "gemini-2.5-flash-preview-tts",
           contents: [{ parts: [{ text }] }],

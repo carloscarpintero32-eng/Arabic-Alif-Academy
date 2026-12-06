@@ -12,45 +12,6 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="manifest" href="/manifest.json" />
     <title>Alif Academy</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
-    <style>
-      * {
-        -webkit-tap-highlight-color: transparent;
-      }
-      html, body {
-        overscroll-behavior-y: none;
-      }
-      body {
-        font-family: 'Noto Naskh Arabic', 'Amiri', serif;
-        -webkit-touch-callout: none;
-      }
-      .arabic-text {
-        font-family: 'Noto Naskh Arabic', 'Amiri', serif;
-      }
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .animate-fadeIn {
-        animation: fadeIn 0.5s ease-out forwards;
-      }
-      @keyframes scaleIn {
-        from { transform: scale(0.8); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
-      }
-      .animate-scaleIn {
-        animation: scaleIn 0.3s ease-out forwards;
-      }
-      @media screen and (orientation: landscape) and (max-height: 550px),
-             screen and (orientation: landscape) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
-        #landscape-blocker {
-          display: flex !important;
-        }
-      }
-    </style>
   </head>
   <body style="background-color: #f2e8d4;" class="min-h-screen text-slate-800">
     <div id="root"></div>
