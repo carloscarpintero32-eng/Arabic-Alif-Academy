@@ -6,14 +6,16 @@ import { Smartphone, RotateCcw } from 'lucide-react';
 import { AppState } from './types';
 import { speechService } from './services/geminiService';
 import { WelcomeScreen } from './components/WelcomeScreen';
-import { ModulesScreen } from './components/ModulesScreen';
+import { ModulesScreen, ModuleId } from './components/ModulesScreen';
 import { LetterSelectionScreen } from './components/LetterSelectionScreen';
+import { TashkeelScreen } from './components/TashkeelScreen';
 import { TheoryScreen } from './components/TheoryScreen';
 import { LessonScreen } from './components/LessonScreen';
 import { GamePrompt } from './components/GamePrompt';
 import { MiniGame } from './components/MiniGame';
 import { InstructionsScreen } from './components/InstructionsScreen';
 import { HarakatScreen } from './components/HarakatScreen';
+import { TanweenScreen } from './components/TanweenScreen';
 import { EndScreen } from './components/EndScreen';
 import { palette } from './utils/moroccanTheme';
 
@@ -68,9 +70,28 @@ const App: React.FC = () => {
     setAppState(AppState.INSTRUCTIONS);
   }, []);
 
+  const proceedToModules = useCallback(() => {
+    speechService.stop();
+    setAppState(AppState.MODULES);
+  }, []);
+
   const proceedToGroupSelection = useCallback(() => {
     speechService.stop();
     setAppState(AppState.LETTER_SELECTION);
+  }, []);
+
+  const proceedToTashkeel = useCallback(() => {
+    speechService.stop();
+    setAppState(AppState.TASHKEEL);
+  }, []);
+
+  const handleSelectModule = useCallback((moduleId: ModuleId) => {
+    speechService.stop();
+    if (moduleId === 'alphabet') {
+      setAppState(AppState.LETTER_SELECTION);
+    } else if (moduleId === 'tashkeel') {
+      setAppState(AppState.TASHKEEL);
+    }
   }, []);
 
   const handleGroupSelect = useCallback((batch: number) => {
@@ -80,7 +101,13 @@ const App: React.FC = () => {
   }, []);
 
   const handleHarakatSelect = useCallback(() => {
+    speechService.stop();
     setAppState(AppState.HARAKAT);
+  }, []);
+
+  const handleTanweenSelect = useCallback(() => {
+    speechService.stop();
+    setAppState(AppState.TANWEEN);
   }, []);
 
   const handleTestKnowledge = useCallback(() => {
@@ -108,26 +135,32 @@ const App: React.FC = () => {
         return <WelcomeScreen onStart={startAlphabetJourney} />;
       case AppState.MODULES:
         return (
-          <LetterSelectionScreen
-            onSelectGroup={handleGroupSelect}
-            onSelectHarakat={handleHarakatSelect}
-            onTestKnowledge={handleTestKnowledge}
-            onBack={showWelcome}
+          <ModulesScreen
+            onSelectModule={handleSelectModule}
+            onHome={showWelcome}
+            onShowGuide={startAlphabetJourney}
           />
         );
       case AppState.LETTER_SELECTION:
         return (
           <LetterSelectionScreen
             onSelectGroup={handleGroupSelect}
-            onSelectHarakat={handleHarakatSelect}
             onTestKnowledge={handleTestKnowledge}
-            onBack={showWelcome}
+            onBack={proceedToModules}
+          />
+        );
+      case AppState.TASHKEEL:
+        return (
+          <TashkeelScreen
+            onSelectHarakat={handleHarakatSelect}
+            onSelectTanween={handleTanweenSelect}
+            onBack={proceedToModules}
           />
         );
       case AppState.THEORY:
-        return <TheoryScreen onContinue={proceedToGroupSelection} onShowGuide={showInstructions} />;
+        return <TheoryScreen onContinue={proceedToModules} onShowGuide={showInstructions} />;
       case AppState.INSTRUCTIONS:
-        return <InstructionsScreen onContinue={proceedToGroupSelection} onBack={startAlphabetJourney} />;
+        return <InstructionsScreen onContinue={proceedToModules} onBack={startAlphabetJourney} />;
       case AppState.LESSON:
         return (
           <LessonScreen
@@ -151,7 +184,9 @@ const App: React.FC = () => {
           />
         );
       case AppState.HARAKAT:
-        return <HarakatScreen onBack={proceedToGroupSelection} />;
+        return <HarakatScreen onBack={proceedToTashkeel} />;
+      case AppState.TANWEEN:
+        return <TanweenScreen onBack={proceedToTashkeel} />;
       case AppState.END:
         return <EndScreen />;
       default:

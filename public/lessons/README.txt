@@ -45,6 +45,12 @@ harakat-kasra.wav      → Kasra Mark (ِ) Sound/Example (bi)
 harakat-damma.wav      → Damma Mark (ُ) Sound/Example (bu)
 harakat-sukun.wav      → Sukun Mark (ْ) Sound/Example (b)
 harakat-shadda.wav     → Shadda Mark (ّ) Sound/Example (bb)
+tanween.wav            → Tanween Voice Lesson (Full Tutorial)
+tanween-fathatain.wav  → Fathatain (ً) Sound/Example: بًا / كِتَابًا (ban / kitāban)
+tanween-kasratain.wav  → Kasratain (ٍ) Sound/Example: بٍ / بَيْتٍ (bin / baytin)
+tanween-dammatain.wav  → Dammatain (ٌ) Sound/Example: بٌ / كِتَابٌ (bun / kitābun)
+
+(See voice-reference/AUDIO_GENERATION_README.md for full Chatterbox AI scripts and upcoming Sun & Moon / Quiz audio lists.)
 
 Audio Content Suggestion:
 --------------------------

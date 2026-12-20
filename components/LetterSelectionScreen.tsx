@@ -1,27 +1,19 @@
 import React from 'react';
-import { ChevronRight, Grid as GridIcon, Zap, Trophy } from 'lucide-react';
+import { ChevronRight, Grid as GridIcon, Trophy } from 'lucide-react';
 import { useSounds } from '../hooks/useSounds';
 
 interface LetterSelectionScreenProps {
   onSelectGroup: (batch: number) => void;
-  onSelectHarakat?: () => void;
   onTestKnowledge?: () => void;
   onBack: () => void;
 }
 
-export const LetterSelectionScreen: React.FC<LetterSelectionScreenProps> = ({ onSelectGroup, onSelectHarakat, onTestKnowledge, onBack }) => {
+export const LetterSelectionScreen: React.FC<LetterSelectionScreenProps> = ({ onSelectGroup, onTestKnowledge, onBack }) => {
   const { playSelect, playNavigation } = useSounds();
 
   const handleGroupSelect = (batch: number) => {
     playSelect();
     onSelectGroup(batch);
-  };
-
-  const handleHarakatSelect = () => {
-    playSelect();
-    if (onSelectHarakat) {
-      onSelectHarakat();
-    }
   };
 
   const handleTestKnowledge = () => {
@@ -71,8 +63,8 @@ export const LetterSelectionScreen: React.FC<LetterSelectionScreenProps> = ({ on
         <p className="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Master each set</p>
       </div>
 
-      {/* Cards List: 4 Groups + Harakat + Test Knowledge */}
-      <div className="flex flex-col flex-1 min-h-0 gap-1.5">
+      {/* Cards List: 4 Groups + Test Knowledge */}
+      <div className="flex flex-col flex-1 min-h-0 gap-2">
         {groups.map((group) => (
           <button
             key={group.id}
@@ -90,25 +82,6 @@ export const LetterSelectionScreen: React.FC<LetterSelectionScreenProps> = ({ on
         ))}
 
         <button
-          onClick={handleHarakatSelect}
-          className="group py-2.5 px-4 rounded-xl border-2 border-purple-300 hover:border-purple-500 bg-purple-100/40 transition-all transform flex items-center justify-between shadow-sm active:translate-y-0.5 flex-1 min-h-0"
-        >
-          <div className="flex flex-col items-start min-w-0">
-            <h3 className="text-[15px] font-black text-slate-800 leading-tight">Harakat Marks</h3>
-            <div className="flex items-center gap-3.5 text-2xl arabic-text text-purple-700 whitespace-nowrap mt-1 leading-none select-none">
-              <span className="inline-block translate-y-1" title="Fatha">َ</span>
-              <span className="inline-block -translate-y-1.5" title="Kasra">ِ</span>
-              <span className="inline-block translate-y-1" title="Damma">ُ</span>
-              <span className="inline-block translate-y-1" title="Sukun">ْ</span>
-              <span className="inline-block translate-y-1" title="Shadda">ّ</span>
-            </div>
-          </div>
-          <div className="bg-white w-8 h-8 rounded-full shadow-inner flex items-center justify-center text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors shrink-0 ml-2">
-            <Zap className="w-4 h-4" />
-          </div>
-        </button>
-
-        <button
           onClick={handleTestKnowledge}
           className="group py-2.5 px-4 rounded-xl border-2 border-indigo-300 hover:border-indigo-500 bg-indigo-100/40 transition-all transform flex items-center justify-between shadow-sm active:translate-y-0.5 flex-1 min-h-0"
         >
@@ -122,14 +95,14 @@ export const LetterSelectionScreen: React.FC<LetterSelectionScreenProps> = ({ on
         </button>
       </div>
 
-      {/* Exit Button */}
+      {/* Back Button */}
       <div className="flex justify-center shrink-0 pt-0.5">
         <button
           onClick={handleBack}
           className="flex items-center space-x-1.5 bg-slate-200/90 text-slate-700 px-7 py-2 rounded-xl text-xs font-bold hover:bg-slate-300 active:scale-95 transition-all shadow-sm"
         >
           <GridIcon className="w-3.5 h-3.5" />
-          <span>Exit Center</span>
+          <span>Back to Modules</span>
         </button>
       </div>
     </div>

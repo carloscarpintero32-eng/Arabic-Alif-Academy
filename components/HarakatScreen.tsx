@@ -1,5 +1,5 @@
-import React, { useState, useCallback, useRef } from 'react';
-import { Grid, Volume2, Volume1, PlayCircle } from 'lucide-react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { Grid, Volume2, Volume1, PlayCircle, Square } from 'lucide-react';
 import { speechService } from '../services/geminiService';
 import { useSounds } from '../hooks/useSounds';
 
@@ -90,29 +90,103 @@ export const HarakatScreen: React.FC<HarakatScreenProps> = ({ onBack }) => {
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [playingMark, setPlayingMark] = useState<string | null>(null);
 
-  const markAudioRef = useRef<HTMLAudioElement | null>(null);
-  const instructionAudioRef = useRef<HTMLAudioElement | null>(null);
+  const activeAudioRef = useRef<HTMLAudioElement | null>(null);
+  const playbackTokenRef = useRef(0);
 
   const stopAllAudio = useCallback(() => {
-    if (markAudioRef.current) {
-      markAudioRef.current.pause();
-      markAudioRef.current.currentTime = 0;
-      markAudioRef.current = null;
+    playbackTokenRef.current += 1;
+    if (activeAudioRef.current) {
+      const audio = activeAudioRef.current;
+      activeAudioRef.current = null;
+      audio.pause();
+      audio.currentTime = 0;
+      audio.removeAttribute('src');
+      audio.load();
     }
-    if (instructionAudioRef.current) {
-      instructionAudioRef.current.pause();
-      instructionAudioRef.current.currentTime = 0;
-      instructionAudioRef.current = null;
-    }
+    speechService.stop();
     setPlayingMark(null);
     setIsAudioPlaying(false);
   }, []);
+
+  useEffect(() => {
+    return () => {
+      stopAllAudio();
+    };
+  }, [stopAllAudio]);
 
   const handleBack = () => {
     stopAllAudio();
     playNavigation();
     onBack();
   };
+
+  const playAudioCandidates = useCallback(async (
+    paths: string[],
+    token: number,
+    onEnded: () => void,
+  ): Promise<boolean> => {
+    for (const path of paths) {
+      if (playbackTokenRef.current !== token) return true;
+
+      const started = await new Promise<boolean>((resolve) => {
+        const audio = new Audio();
+        audio.preload = 'auto';
+        activeAudioRef.current = audio;
+
+        let settled = false;
+        const finish = (ok: boolean) => {
+          if (settled) return;
+          settled = true;
+          resolve(ok);
+        };
+
+        const handleError = () => {
+          if (activeAudioRef.current === audio) {
+            activeAudioRef.current = null;
+          }
+          finish(false);
+        };
+
+        const handleEnded = () => {
+          if (activeAudioRef.current === audio) {
+            activeAudioRef.current = null;
+          }
+          if (playbackTokenRef.current === token) {
+            onEnded();
+          }
+        };
+
+        audio.addEventListener('error', handleError, { once: true });
+        audio.addEventListener('ended', handleEnded, { once: true });
+        audio.src = path;
+
+        audio.play()
+          .then(() => {
+            if (playbackTokenRef.current !== token) {
+              audio.pause();
+              audio.currentTime = 0;
+              finish(true);
+              return;
+            }
+            finish(true);
+          })
+          .catch((error) => {
+            if (playbackTokenRef.current !== token || error?.name === 'AbortError') {
+              finish(true);
+              return;
+            }
+            if (activeAudioRef.current === audio) {
+              activeAudioRef.current = null;
+            }
+            finish(false);
+          });
+      });
+
+      if (started) return true;
+    }
+
+    return false;
+  }, []);
 
   const harakat = [
     { id: 'fatha', name: 'Fatha', file: 'harakat-fatha.wav', mark: '◌َ', sound: 'a as in "apple"', example: 'بَ (ba)', color: 'bg-teal-50 border-teal-200 text-teal-700' },
@@ -123,97 +197,52 @@ export const HarakatScreen: React.FC<HarakatScreenProps> = ({ onBack }) => {
   ];
 
   const playHarakatExample = useCallback(async (item: typeof harakat[0]) => {
-    if (isAudioPlaying) return;
-
-    if (markAudioRef.current) {
-      markAudioRef.current.pause();
-      markAudioRef.current.currentTime = 0;
-      markAudioRef.current = null;
+    if (playingMark === item.id) {
+      stopAllAudio();
+      return;
     }
 
+    stopAllAudio();
+    const token = playbackTokenRef.current;
     setPlayingMark(item.id);
-    const primaryPath = `/lessons/${item.file}`;
 
-    try {
-      const audio = new Audio(primaryPath);
-      markAudioRef.current = audio;
+    const started = await playAudioCandidates(
+      [`/lessons/${item.file}`, `/lessons/${item.id}.wav`],
+      token,
+      () => setPlayingMark((current) => (current === item.id ? null : current)),
+    );
 
-      audio.addEventListener('ended', () => {
-        setPlayingMark((current) => (current === item.id ? null : current));
-        markAudioRef.current = null;
-      });
-
-      audio.addEventListener('error', () => {
-        const fallbackPath = `/lessons/${item.id}.wav`;
-        const fallbackAudio = new Audio(fallbackPath);
-        markAudioRef.current = fallbackAudio;
-
-        fallbackAudio.addEventListener('ended', () => {
-          setPlayingMark((current) => (current === item.id ? null : current));
-          markAudioRef.current = null;
-        });
-
-        fallbackAudio.addEventListener('error', () => {
-          console.warn(`Audio file not found: ${primaryPath} or ${fallbackPath}. Falling back to speech synthesizer.`);
-          setPlayingMark((current) => (current === item.id ? null : current));
-          markAudioRef.current = null;
-          const arabicPart = item.example.split(' ')[0];
-          speechService.speak(arabicPart);
-        });
-
-        fallbackAudio.play().catch(() => {
-          setPlayingMark((current) => (current === item.id ? null : current));
-          markAudioRef.current = null;
-          const arabicPart = item.example.split(' ')[0];
-          speechService.speak(arabicPart);
-        });
-      });
-
-      await audio.play();
-    } catch (error) {
-      console.warn(`Failed to play harakat audio:`, error);
-      setPlayingMark((current) => (current === item.id ? null : current));
-      markAudioRef.current = null;
+    if (!started && playbackTokenRef.current === token) {
+      console.warn(`Audio file not found for ${item.id}. Falling back to speech synthesizer.`);
       const arabicPart = item.example.split(' ')[0];
-      speechService.speak(arabicPart);
+      await speechService.speak(arabicPart);
+      if (playbackTokenRef.current === token) {
+        setPlayingMark((current) => (current === item.id ? null : current));
+      }
     }
-  }, [isAudioPlaying]);
+  }, [playingMark, stopAllAudio, playAudioCandidates]);
 
   const playInstruction = useCallback(async () => {
-    if (isAudioPlaying) return;
-
-    if (markAudioRef.current) {
-      markAudioRef.current.pause();
-      markAudioRef.current.currentTime = 0;
-      markAudioRef.current = null;
-      setPlayingMark(null);
+    if (isAudioPlaying) {
+      stopAllAudio();
+      return;
     }
 
+    stopAllAudio();
+    const token = playbackTokenRef.current;
     setIsAudioPlaying(true);
-    const audioPath = `/lessons/harakat.wav`;
 
-    try {
-      const audio = new Audio(audioPath);
-      instructionAudioRef.current = audio;
+    const started = await playAudioCandidates(
+      ['/lessons/harakat.wav'],
+      token,
+      () => setIsAudioPlaying(false),
+    );
 
-      audio.addEventListener('ended', () => {
-        setIsAudioPlaying(false);
-        instructionAudioRef.current = null;
-      });
-
-      audio.addEventListener('error', () => {
-        console.warn(`Harakat audio file not found: ${audioPath}`);
-        setIsAudioPlaying(false);
-        instructionAudioRef.current = null;
-      });
-
-      await audio.play();
-    } catch (error) {
-      console.warn(`Failed to play harakat audio:`, error);
+    if (!started && playbackTokenRef.current === token) {
+      console.warn('Harakat audio file not found: /lessons/harakat.wav');
       setIsAudioPlaying(false);
-      instructionAudioRef.current = null;
     }
-  }, [isAudioPlaying]);
+  }, [isAudioPlaying, stopAllAudio, playAudioCandidates]);
 
   return (
     <div className="flex flex-col h-full justify-between animate-fadeIn select-none space-y-2">
@@ -222,10 +251,10 @@ export const HarakatScreen: React.FC<HarakatScreenProps> = ({ onBack }) => {
         <button
           onClick={handleBack}
           className="flex items-center space-x-1.5 py-1 px-2.5 rounded-lg border border-slate-200 bg-white/80 text-slate-600 hover:bg-slate-100 active:scale-95 transition-all text-xs font-bold shadow-sm"
-          title="Back to Study Center"
+          title="Back to Tashkeel"
         >
-          <Grid className="w-3.5 h-3.5 text-teal-700" />
-          <span>Study Center</span>
+          <Grid className="w-3.5 h-3.5 text-purple-600" />
+          <span>Tashkeel</span>
         </button>
         <h2 className="text-xl font-black text-slate-800 tracking-tight leading-none">Harakat Marks</h2>
       </div>
@@ -233,20 +262,19 @@ export const HarakatScreen: React.FC<HarakatScreenProps> = ({ onBack }) => {
       {/* 2. Slim Voice Lesson Banner */}
       <button
         onClick={playInstruction}
-        disabled={isAudioPlaying}
         className={`w-full shrink-0 flex items-center justify-center space-x-2 py-2 px-3 rounded-xl border transition-all transform active:scale-98 shadow-sm ${
           isAudioPlaying
-            ? 'bg-amber-100 border-amber-300 text-amber-800 ring-2 ring-amber-400/40 cursor-not-allowed'
+            ? 'bg-amber-100 border-amber-300 text-amber-800 ring-2 ring-amber-400/40 hover:bg-amber-200/80'
             : 'bg-amber-50/90 border-amber-200 text-amber-800 hover:bg-amber-100'
         }`}
       >
         {isAudioPlaying ? (
-          <Volume2 className="w-4 h-4 text-amber-600 animate-pulse" />
+          <Square className="w-3.5 h-3.5 text-amber-700 fill-amber-700" />
         ) : (
           <PlayCircle className="w-4 h-4 text-amber-600" />
         )}
         <span className="text-xs font-extrabold uppercase tracking-wider">
-          {isAudioPlaying ? 'Playing Tutorial...' : 'Play Voice Lesson'}
+          {isAudioPlaying ? 'Stop Voice Lesson' : 'Play Voice Lesson'}
         </span>
       </button>
 
@@ -257,11 +285,10 @@ export const HarakatScreen: React.FC<HarakatScreenProps> = ({ onBack }) => {
           return (
             <button
               key={v.name}
-              disabled={isAudioPlaying}
               onClick={() => playHarakatExample(v)}
-              className={`group py-2.5 px-3.5 rounded-xl border-2 shadow-sm flex items-center justify-between text-left transition-all active:scale-98 flex-1 min-h-0 ${v.color} ${
-                isAudioPlaying ? 'opacity-50 cursor-not-allowed' : 'hover:shadow-md'
-              } ${isItemPlaying ? 'ring-2 ring-teal-500 scale-[1.01]' : ''}`}
+              className={`group py-2.5 px-3.5 rounded-xl border-2 shadow-sm flex items-center justify-between text-left transition-all active:scale-98 flex-1 min-h-0 hover:shadow-md ${v.color} ${
+                isItemPlaying ? 'ring-2 ring-teal-500 scale-[1.01]' : ''
+              }`}
             >
               {/* Left Column: Name + Sound + Example */}
               <div className="flex flex-col min-w-0 pr-2">
