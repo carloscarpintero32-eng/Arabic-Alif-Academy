@@ -35,6 +35,7 @@ export enum AppState {
   MINI_GAME = 'MINI_GAME',
   HARAKAT = 'HARAKAT',
   TANWEEN = 'TANWEEN',
+  SUN_MOON = 'SUN_MOON',
   INSTRUCTIONS = 'INSTRUCTIONS',
   END = 'END'
 }

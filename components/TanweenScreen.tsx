@@ -199,7 +199,7 @@ export const TanweenScreen: React.FC<TanweenScreenProps> = ({ onBack }) => {
       sound: '-an as in "ban"',
       example: 'بًا (ban)',
       wordExample: 'كِتَابًا',
-      wordMeaning: 'kitāban • a book',
+      wordMeaning: 'kitāban • I read a book',
       ruleHint: 'Usually pairs with a silent Alif (ا)',
       color: 'bg-teal-50 border-teal-200 text-teal-700',
     },
@@ -210,7 +210,7 @@ export const TanweenScreen: React.FC<TanweenScreenProps> = ({ onBack }) => {
       sound: '-in as in "bin"',
       example: 'بٍ (bin)',
       wordExample: 'بَيْتٍ',
-      wordMeaning: 'baytin • a house',
+      wordMeaning: 'kitābin • In a book',
       ruleHint: 'Double Kasra placed below the letter',
       color: 'bg-emerald-50 border-emerald-200 text-emerald-700',
     },
@@ -221,7 +221,7 @@ export const TanweenScreen: React.FC<TanweenScreenProps> = ({ onBack }) => {
       sound: '-un as in "moon"',
       example: 'بٌ (bun)',
       wordExample: 'كِتَابٌ',
-      wordMeaning: 'kitābun • a book',
+      wordMeaning: 'kitābun • This is a book',
       ruleHint: 'Double Damma placed above the letter',
       color: 'bg-amber-50 border-amber-200 text-amber-700',
     },
@@ -282,10 +282,10 @@ export const TanweenScreen: React.FC<TanweenScreenProps> = ({ onBack }) => {
         <button
           onClick={handleBack}
           className="flex items-center space-x-1.5 py-1 px-2.5 rounded-lg border border-slate-200 bg-white/80 text-slate-600 hover:bg-slate-100 active:scale-95 transition-all text-xs font-bold shadow-sm"
-          title="Back to Tashkeel"
+          title="Back to Reading Rules"
         >
           <Grid className="w-3.5 h-3.5 text-purple-600" />
-          <span>Tashkeel</span>
+          <span>Reading Rules</span>
         </button>
         <div className="flex items-baseline space-x-2">
           <h2 className="text-xl font-black text-slate-800 tracking-tight leading-none">Tanween</h2>
@@ -296,11 +296,10 @@ export const TanweenScreen: React.FC<TanweenScreenProps> = ({ onBack }) => {
       {/* 2. Slim Voice Lesson Banner */}
       <button
         onClick={playInstruction}
-        className={`w-full shrink-0 flex items-center justify-center space-x-2 py-2 px-3 rounded-xl border transition-all transform active:scale-98 shadow-sm ${
-          isAudioPlaying
+        className={`w-full shrink-0 flex items-center justify-center space-x-2 py-2 px-3 rounded-xl border transition-all transform active:scale-98 shadow-sm ${isAudioPlaying
             ? 'bg-amber-100 border-amber-300 text-amber-800 ring-2 ring-amber-400/40 hover:bg-amber-200/80'
             : 'bg-amber-50/90 border-amber-200 text-amber-800 hover:bg-amber-100'
-        }`}
+          }`}
       >
         {isAudioPlaying ? (
           <Square className="w-3.5 h-3.5 text-amber-700 fill-amber-700" />
@@ -320,9 +319,8 @@ export const TanweenScreen: React.FC<TanweenScreenProps> = ({ onBack }) => {
             <button
               key={v.id}
               onClick={() => playTanweenExample(v)}
-              className={`group py-3 px-4 rounded-2xl border-2 shadow-sm flex items-center justify-between text-left transition-all active:scale-98 flex-1 min-h-0 hover:shadow-md ${v.color} ${
-                isItemPlaying ? 'ring-2 ring-teal-500 scale-[1.01]' : ''
-              }`}
+              className={`group py-3 px-4 rounded-2xl border-2 shadow-sm flex items-center justify-between text-left transition-all active:scale-98 flex-1 min-h-0 hover:shadow-md ${v.color} ${isItemPlaying ? 'ring-2 ring-teal-500 scale-[1.01]' : ''
+                }`}
             >
               {/* Left Column: Name + Sound + Syllable + Word Example */}
               <div className="flex flex-col min-w-0 pr-2 space-y-1">

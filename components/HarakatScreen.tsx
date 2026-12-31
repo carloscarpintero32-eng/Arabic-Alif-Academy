@@ -251,10 +251,10 @@ export const HarakatScreen: React.FC<HarakatScreenProps> = ({ onBack }) => {
         <button
           onClick={handleBack}
           className="flex items-center space-x-1.5 py-1 px-2.5 rounded-lg border border-slate-200 bg-white/80 text-slate-600 hover:bg-slate-100 active:scale-95 transition-all text-xs font-bold shadow-sm"
-          title="Back to Tashkeel"
+          title="Back to Reading Rules"
         >
           <Grid className="w-3.5 h-3.5 text-purple-600" />
-          <span>Tashkeel</span>
+          <span>Reading Rules</span>
         </button>
         <h2 className="text-xl font-black text-slate-800 tracking-tight leading-none">Harakat Marks</h2>
       </div>

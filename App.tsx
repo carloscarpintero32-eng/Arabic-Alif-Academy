@@ -16,6 +16,7 @@ import { MiniGame } from './components/MiniGame';
 import { InstructionsScreen } from './components/InstructionsScreen';
 import { HarakatScreen } from './components/HarakatScreen';
 import { TanweenScreen } from './components/TanweenScreen';
+import { SunMoonScreen } from './components/SunMoonScreen';
 import { EndScreen } from './components/EndScreen';
 import { palette } from './utils/moroccanTheme';
 
@@ -110,6 +111,11 @@ const App: React.FC = () => {
     setAppState(AppState.TANWEEN);
   }, []);
 
+  const handleSunMoonSelect = useCallback(() => {
+    speechService.stop();
+    setAppState(AppState.SUN_MOON);
+  }, []);
+
   const handleTestKnowledge = useCallback(() => {
     speechService.stop();
     setBatchIndex(3);
@@ -154,6 +160,7 @@ const App: React.FC = () => {
           <TashkeelScreen
             onSelectHarakat={handleHarakatSelect}
             onSelectTanween={handleTanweenSelect}
+            onSelectSunMoon={handleSunMoonSelect}
             onBack={proceedToModules}
           />
         );
@@ -187,6 +194,8 @@ const App: React.FC = () => {
         return <HarakatScreen onBack={proceedToTashkeel} />;
       case AppState.TANWEEN:
         return <TanweenScreen onBack={proceedToTashkeel} />;
+      case AppState.SUN_MOON:
+        return <SunMoonScreen onBack={proceedToTashkeel} />;
       case AppState.END:
         return <EndScreen />;
       default:

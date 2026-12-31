@@ -57,9 +57,9 @@ export const ModulesScreen: React.FC<ModulesScreenProps> = ({
     },
     {
       id: 'tashkeel',
-      title: 'Tashkeel (Reading Rules)',
-      description: 'Harakat, Tanween & reading marks',
-      arabicTag: 'التَّشْكِيل',
+      title: 'Reading Rules',
+      description: 'Harakat, Tanween, Sun & Moon',
+      arabicTag: 'قَوَاعِد القِرَاءَة',
       icon: <Sparkles className="w-5 h-5" />,
       iconBg: 'bg-purple-600 text-white',
       cardStyle: 'border-purple-300 hover:border-purple-500 bg-purple-100/40',

@@ -49,6 +49,10 @@ tanween.wav            → Tanween Voice Lesson (Full Tutorial)
 tanween-fathatain.wav  → Fathatain (ً) Sound/Example: بًا / كِتَابًا (ban / kitāban)
 tanween-kasratain.wav  → Kasratain (ٍ) Sound/Example: بٍ / بَيْتٍ (bin / baytin)
 tanween-dammatain.wav  → Dammatain (ٌ) Sound/Example: بٌ / كِتَابٌ (bun / kitābun)
+sun-moon.wav           → Sun & Moon Voice Lesson (Full Tutorial)
+sun-shams.wav          → Anchor word: الشَّمْس (Ash-Shams - The Sun)
+moon-qamar.wav         → Anchor word: الْقَمَر (Al-Qamar - The Moon)
+sun-moon-{1..28}.wav   → All 28 الـ Alphabet words (batch-generated via scripts/generate_sun_moon_audio.py)
 
 (See voice-reference/AUDIO_GENERATION_README.md for full Chatterbox AI scripts and upcoming Sun & Moon / Quiz audio lists.)
 

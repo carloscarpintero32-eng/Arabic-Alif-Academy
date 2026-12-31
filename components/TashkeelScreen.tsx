@@ -5,12 +5,14 @@ import { useSounds } from '../hooks/useSounds';
 interface TashkeelScreenProps {
   onSelectHarakat: () => void;
   onSelectTanween: () => void;
+  onSelectSunMoon: () => void;
   onBack: () => void;
 }
 
 export const TashkeelScreen: React.FC<TashkeelScreenProps> = ({
   onSelectHarakat,
   onSelectTanween,
+  onSelectSunMoon,
   onBack,
 }) => {
   const { playSelect, playNavigation } = useSounds();
@@ -25,19 +27,17 @@ export const TashkeelScreen: React.FC<TashkeelScreenProps> = ({
     onSelectTanween();
   };
 
+  const handleSunMoonSelect = () => {
+    playSelect();
+    onSelectSunMoon();
+  };
+
   const handleBack = () => {
     playNavigation();
     onBack();
   };
 
   const upcomingRules = [
-    {
-      id: 'sun-moon',
-      title: 'Sun & Moon Letters',
-      subtitle: 'Pronouncing "Al-" (الـ)',
-      preview: 'الشَّمْس • الْقَمَر',
-      icon: <Sun className="w-4 h-4" />,
-    },
     {
       id: 'madd',
       title: 'Long Vowels (Madd)',
@@ -50,18 +50,10 @@ export const TashkeelScreen: React.FC<TashkeelScreenProps> = ({
   return (
     <div className="flex flex-col h-full justify-between animate-fadeIn select-none space-y-2.5">
       {/* Header */}
-      <div className="space-y-0.5 shrink-0">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-2xl font-black text-slate-800 tracking-tight leading-none">
-            Tashkeel
-          </h2>
-          <span className="arabic-text text-lg font-bold text-purple-700 leading-none">
-            التَّشْكِيل
-          </span>
-        </div>
-        <p className="text-[11px] text-slate-500 font-bold uppercase tracking-wider">
+      <div className="shrink-0">
+        <h2 className="text-xl font-black text-slate-800 tracking-tight leading-tight">
           Reading Rules &amp; Pronunciation Marks
-        </p>
+        </h2>
       </div>
 
       {/* Rules List */}
@@ -73,7 +65,7 @@ export const TashkeelScreen: React.FC<TashkeelScreenProps> = ({
         >
           <div className="flex flex-col items-start min-w-0">
             <h3 className="text-[15px] font-black text-slate-800 leading-tight">
-              Harakat Marks
+              Tashkeel: Harakat Marks, Sukun &amp; Shadda
             </h3>
             <p className="text-[11px] text-slate-600 font-semibold leading-tight mt-0.5">
               Short vowels, silent stop &amp; emphasis
@@ -98,7 +90,7 @@ export const TashkeelScreen: React.FC<TashkeelScreenProps> = ({
         >
           <div className="flex flex-col items-start min-w-0">
             <h3 className="text-[15px] font-black text-slate-800 leading-tight">
-              Tanween (Double Vowels)
+              Tashkeel: Tanween (Double Vowels)
             </h3>
             <p className="text-[11px] text-slate-600 font-semibold leading-tight mt-0.5">
               -an • -in • -un indefinite endings
@@ -111,6 +103,27 @@ export const TashkeelScreen: React.FC<TashkeelScreenProps> = ({
           </div>
           <div className="bg-white w-9 h-9 rounded-full shadow-inner flex items-center justify-center text-teal-700 group-hover:bg-teal-700 group-hover:text-white transition-colors shrink-0 ml-2">
             <Sparkles className="w-4 h-4" />
+          </div>
+        </button>
+
+        {/* Active: Sun & Moon Letters */}
+        <button
+          onClick={handleSunMoonSelect}
+          className="group py-3 px-4 rounded-2xl border-2 border-amber-300 hover:border-amber-500 bg-amber-100/40 transition-all transform flex items-center justify-between text-left shadow-sm active:translate-y-0.5 flex-1 min-h-0 cursor-pointer"
+        >
+          <div className="flex flex-col items-start min-w-0">
+            <h3 className="text-[15px] font-black text-slate-800 leading-tight">
+              Sun &amp; Moon Letters
+            </h3>
+            <p className="text-[11px] text-slate-600 font-semibold leading-tight mt-0.5">
+              Pronouncing "Al-" (الـ) with all 28 letters
+            </p>
+            <div className="arabic-text text-lg font-bold text-amber-700 whitespace-nowrap mt-1 leading-none select-none">
+              الشَّمْس • الْقَمَر
+            </div>
+          </div>
+          <div className="bg-white w-9 h-9 rounded-full shadow-inner flex items-center justify-center text-amber-600 group-hover:bg-amber-600 group-hover:text-white transition-colors shrink-0 ml-2">
+            <Sun className="w-4 h-4" />
           </div>
         </button>
 
